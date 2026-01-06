@@ -17,7 +17,7 @@
     <div class="form-group">
         <label for="ano_relatorio">Ano:</label>
         <select id="ano_relatorio" name="ano_relatorio">
-            {% for i in range(datetime.now().year - 5, datetime.now().year + 2) %} {# Últimos 5 anos e próximos 2 #}
+            {% for i in range(datetime.now().year - 5, datetime.now().year + 2) %}
                 <option value="{{ i }}" {% if i == ano_f %}selected{% endif %}>{{ i }}</option>
             {% endfor %}
         </select>
@@ -27,7 +27,7 @@
 
 <hr>
 
-<<h2>Resumo do Mês: {{ mes_nome_f }} de {{ ano_f }}</h2>
+<h2>Resumo do Mês: {{ mes_nome_f }} de {{ ano_f }}</h2>
 
 <h3 style="color: rgb(162, 24, 24);">
   Lucro Líquido Total: R$ {{ "{:,.2f}".format(resultados.lucro_liquido_total).replace(",", "X").replace(".", ",").replace("X", ".") }}
@@ -45,7 +45,6 @@
 <p>Total de Pedidos Fechados: {{ resultados.total_pedidos_mes }}</p>
 <p>Valor Total de Vendas: R$ {{ "{:,.2f}".format(resultados.total_vendas_mes).replace(",", "X").replace(".", ",").replace("X", ".") }}</p>
 <p>Ticket Médio por Pedido: R$ {{ "{:,.2f}".format(resultados.ticket_medio_mes).replace(",", "X").replace(".", ",").replace("X", ".") }}</p>
-
 
 <h3>Produtos Mais Vendidos (Marmitas)</h3>
 {% if resultados.marmitas_mais_vendidas %}
@@ -92,8 +91,8 @@
 {% endif %}
 
 <div class="actions" style="text-align: center; margin-top: 20px;">
-    <a href="{{ url_for('gerar_excel_mensal') }}" class="button primary" style="background-color: #00A0A0; color: white;">Exportar Excel Mensal</a> {# Ciano #}
-    <a href="{{ url_for('gerar_pdf_mensal') }}" class="button primary" style="background-color: #C93227; color: white;">Exportar PDF Mensal</a> {# Vermelho #}
+    <a href="{{ url_for('gerar_excel_mensal') }}" class="button primary" style="background-color: #00A0A0; color: white;">Exportar Excel Mensal</a>
+    <a href="{{ url_for('gerar_pdf_mensal') }}" class="button primary" style="background-color: #C93227; color: white;">Exportar PDF Mensal</a>
 </div>
 
 {% endblock %}

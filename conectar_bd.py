@@ -5,8 +5,8 @@ from datetime import datetime
 DB_CONFIG = {
     'host': 'localhost',
     'user': 'root',      # SEU USUÁRIO DO MYSQL AQUI!
-    'password': '1234', # SUA SENHA DO MYSQL AQUI!
-    'database': 'Pedidos',     # Nome do seu banco de dados é 'Pedidos'
+    'password': 'admin123', # SUA SENHA DO MYSQL AQUI!
+    'database': 'pedidos',     # Nome do seu banco de dados é 'Pedidos'
     'charset': 'utf8mb4',
     'cursorclass': pymysql.cursors.DictCursor # Isso faz com que cursor() retorne dicionários por padrão
 }
@@ -156,6 +156,8 @@ def _verificar_e_inserir_produtos_iniciais(conn):
             ('Coca-Cola 600ml', 7.00, 4.50, 'Refrigerante', 'Bebida'),
             ('Refrigerante 600ml', 7.00, 4.50, 'Refrigerante', 'Bebida'),
             ('Coca-Cola KS', 5.00, 2.00, 'Refrigerante', 'Bebida'),
+            ('Sprite KS', 5.00, 2.00, 'Refrigerante', 'Bebida'),
+            ('Fanta KS', 5.00, 2.00, 'Refrigerante', 'Bebida'),
             ('Coca-Cola KS Zero', 5.00, 2.00, 'Refrigerante', 'Bebida'),
             ('Coca-Cola Lata', 6.00, 3.05, 'Refrigerante', 'Bebida'),
             ('Lata (Outras)', 6.00, 3.05, 'Refrigerante', 'Bebida'),
@@ -173,6 +175,10 @@ def _verificar_e_inserir_produtos_iniciais(conn):
             # 🔵 Sucos (tipo = Suco)
             ('Suco Del Valle', 6.00, 3.29, 'Suco', 'Bebida'),
             ('Suco', 8.00, 3.00, 'Suco', 'Bebida'),
+            ('Suco Maracujá', 8.00, 3.00, 'Suco', 'Bebida'),
+            ('Suco Abacaxi', 8.00, 3.00, 'Suco', 'Bebida'),
+            ('Suco Acerola', 8.00, 3.00, 'Suco', 'Bebida'),
+            ('Suco Abacaxi c/ Hortelã', 8.00, 3.00, 'Suco', 'Bebida'),
             ('Suco Peq Limão', 5.00, 2.00, 'Suco', 'Bebida'),
             ('Suco Peq Laranja', 5.00, 2.00, 'Suco', 'Bebida'),
             ('Suco de Laranja', 10.00, 4.00, 'Suco', 'Bebida'),

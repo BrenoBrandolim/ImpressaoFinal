@@ -57,4 +57,34 @@
         {% endif %}
     </div>
 </form>
+
+
+
+
+
+<script>
+window.addEventListener("keydown", function(e) {
+    // Detecta F6 mesmo com campo de texto focado
+    if (e.code === "F6" || e.keyCode === 117) { 
+        e.preventDefault();
+        console.log("F6 detectado — criando pedido automático...");
+
+        fetch("/criar_pedido_automatico", { method: "POST" })
+            .then(resp => resp.json())
+            .then(data => {
+                if (data.success) {
+                    console.log("Pedido criado:", data);
+                    window.location.href = `/pedido/${data.pedido_id}/adicionar_itens`;
+                } else {
+                    alert("Erro ao criar pedido: " + (data.error || "Erro desconhecido"));
+                }
+            })
+            .catch(err => {
+                console.error("Erro no fetch:", err);
+                alert("Falha ao criar pedido automaticamente!");
+            });
+    }
+}, true); // 'true' força captura antes de qualquer input
+</script>
+
 {% endblock %}
