@@ -552,6 +552,50 @@ def editar_pedido_web():
                 conn.close()
     return render_template('editar_pedido.html', **get_template_date_vars())
 
+
+@app.route('/modificar_produtos/<int:produto_id>', methods=['GET', 'POST'])
+def modificar_produtos_web(produto_id):
+    conn = get_db_connection()
+    if conn is None:
+        flash("Erro ao conectar ao banco de dados.", 'error')
+        return redirect(url_for('index'))
+    cursor = conn.cursor(pymysql.cursors.DictCursor)
+    
+    try:
+        cursor.execute("SELECT id, nome, preco, custo, tipo, categoria FROM produtos WHERE id = %s", (produto_id,))
+        produto = cursor.fetchone()
+        if not produto:
+            flash("Produto não encontrado.", 'error')
+            return redirect(url_for('listar_produto_web'))
+
+        if request.method == 'POST':
+            nome = request.form.get('nome_produto')
+            preco = request.form.get('preco_produto')
+            custo = request.form.get('custo_produto')
+            tipo = request.form.get('tipo_opcoes')
+            categoria = request.form.get('categoria_opcoes')
+
+            cursor.execute("""
+                UPDATE produtos
+                SET nome = %s, preco = %s, custo = %s, tipo = %s, categoria = %s
+                WHERE id = %s
+            """, (nome, preco, custo, tipo, categoria, produto_id))
+            conn.commit()
+            flash(f"Produto '{nome}' atualizado com sucesso!", 'success')
+            return redirect(url_for('listar_produto_web'))
+
+        return render_template('modificar_produtos.html', produto=produto, **get_template_date_vars())
+
+    except Exception as e:
+        conn.rollback()
+        flash(f"Erro ao modificar produto: {e}", "error")
+        return redirect(url_for('listar_produto_web'))
+
+    finally:
+        cursor.close()
+        conn.close()
+
+
 @app.route('/pedido/<int:pedido_id>/detalhes_edicao', methods=['GET', 'POST'])
 def detalhes_edicao_pedido(pedido_id):
     conn = get_db_connection()

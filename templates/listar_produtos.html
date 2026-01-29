@@ -31,6 +31,11 @@
                     onsubmit="return confirm('Tem certeza que deseja excluir {{ produto.nome }}?');">
                         <button type="submit">Deletar</button>
                     </form>
+                    
+                    <form method="GET" action="{{ url_for('modificar_produtos_web', produto_id=produto.id) }}" 
+                    onsubmit="return confirm('Deseja Modificar {{ produto.nome }}?');">
+                        <button type="submit">Modificar</button>
+                    </form>
                 </td>
 
             </tr>
