@@ -338,30 +338,6 @@ def adicionar_itens_web(pedido_id):
                     except ValueError:
                         flash("Valor do prato inválido.", 'error')
 
-            # ---------- SOBREMESA DINÂMICA ----------
-            elif tipo_adicao == 'sobremesa_dinamica':
-                sobremesa_nome = request.form.get('sobremesa_nome')
-                sobremesa_preco_str = request.form.get('sobremesa_preco')
-                sobremesa_observacao = request.form.get('sobremesa_observacao')
-                if not sobremesa_nome or not sobremesa_preco_str:
-                    flash("Nome e preço da sobremesa são obrigatórios.", 'error')
-                else:
-                    try:
-                        sobremesa_preco = float(sobremesa_preco_str.replace(',', '.'))
-                        adicionar_itens_a_pedido_existente(conn, cursor, pedido_id, [{
-                            'produto_id': None,
-                            'nome': sobremesa_nome,
-                            'quantidade': 1,
-                            'preco_unitario': sobremesa_preco,
-                            'custo_unitario': 0.00,
-                            'tipo': 'Sobremesa_Dinamica',
-                            'categoria': 'Doce/Sorvete',
-                            'observacao': sobremesa_observacao
-                        }])
-                        flash(f"Sobremesa '{sobremesa_nome}' (R${sobremesa_preco:.2f}) adicionada ao pedido {pedido['comanda_id']}.", 'success')
-                    except ValueError:
-                        flash("Valor da sobremesa inválido.", 'error')
-
             # ---------- ITEM VARIADO ----------
             elif tipo_adicao == 'item_variado_dinamico':
                 item_variado_nome = request.form.get('item_variado_nome')
@@ -416,6 +392,8 @@ def adicionar_itens_web(pedido_id):
         cursor.execute("SELECT id, nome, preco FROM produtos WHERE tipo = 'Refrigerante' ORDER BY nome")
         refrigerantes = cursor.fetchall()
 
+        cursor.execute("SELECT id, nome, preco FROM produtos WHERE tipo = 'Sobremesa' ORDER BY nome")
+        sobremesas = cursor.fetchall()
 
         cursor.execute("SELECT id, nome, preco FROM produtos WHERE nome = 'Prefeitura'")
         produtos = cursor.fetchall()
@@ -427,6 +405,7 @@ def adicionar_itens_web(pedido_id):
                                sucos=sucos,
                                refrigerantes=refrigerantes,
                                produtos=produtos,
+                               sobremesas=sobremesas,
                                **get_template_date_vars())
 
     except Exception as e:
@@ -774,46 +753,7 @@ def detalhes_edicao_pedido(pedido_id):
                         conn.rollback()
                         flash(f"Erro ao adicionar prato dinâmico: {e}", 'error')
                         traceback.print_exc()
-
-            elif action_type == 'adicionar_sobremesa_dinamica':
-                sobremesa_nome = request.form.get('sobremesa_nome')
-                sobremesa_preco_str = request.form.get('sobremesa_preco')
-                sobremesa_observacao = request.form.get('observacao_item') 
-
-                quantidade = 1 
-
-                if not sobremesa_nome or not sobremesa_preco_str:
-                    flash("Nome e preço da sobremesa são obrigatórios.", 'error')
-                else:
-                    try:
-                        sobremesa_preco = float(sobremesa_preco_str.replace(',', '.'))
-                        if sobremesa_preco <= 0:
-                            flash("O preço da sobremesa deve ser um valor positivo.", 'error')
-                        else:
-                            cursor.execute("SELECT id, custo FROM produtos WHERE nome = 'Sobremesa Dinâmica'")
-                            sobremesa_dinamica_produto = cursor.fetchone()
-                            
-                            produto_id_dinamico = sobremesa_dinamica_produto['id'] if sobremesa_dinamica_produto else None
-                            custo_dinamico = float(sobremesa_dinamica_produto['custo']) if sobremesa_dinamica_produto and sobremesa_dinamica_produto['custo'] is not None else 0.00
-                            
-                            adicionar_itens_a_pedido_existente(conn, cursor, pedido_id, [{
-                                'produto_id': produto_id_dinamico, 
-                                'nome': sobremesa_nome,
-                                'quantidade': quantidade,
-                                'preco_unitario': sobremesa_preco,
-                                'custo_unitario': custo_dinamico,
-                                'tipo': 'Sobremesa_Dinamica',
-                                'categoria': 'Doce/Sorvete',
-                                'observacao': sobremesa_observacao
-                            }])
-                            flash(f"Sobremesa Dinâmica '{sobremesa_nome}' (R${sobremesa_preco:.2f}) adicionada com sucesso ao pedido {pedido['comanda_id']}.", 'success')
-                    except ValueError:
-                        flash("Valor da sobremesa inválido.", 'error')
-                    except Exception as e:
-                        conn.rollback()
-                        flash(f"Erro ao adicionar sobremesa dinâmico: {e}", 'error')
-                        traceback.print_exc()
-
+                        
             elif action_type == 'adicionar_item_variado_dinamico':
                 item_variado_nome = request.form.get('item_variado_nome')
                 item_variado_preco_str = request.form.get('item_variado_preco')
@@ -879,11 +819,16 @@ def detalhes_edicao_pedido(pedido_id):
         cursor.execute("SELECT id, nome, preco FROM produtos WHERE tipo = 'Bebida' ORDER BY nome ASC")
         bebidas = cursor.fetchall()
 
+        cursor.execute("SELECT id, nome, preco FROM produtos WHERE tipo = 'Sobremesa' ORDER BY nome")
+        sobremesas = cursor.fetchall()
+
         return render_template('detalhes_edicao_pedido.html',
+                               pedido_id=pedido_id,
                                pedido=pedido,
                                itens=itens,
                                marmitas=marmitas, 
-                               bebidas=bebidas,   
+                               bebidas=bebidas,
+                               sobremesas=sobremesas,  
                                **get_template_date_vars())
 
     except pymysql.Error as e:

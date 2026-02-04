@@ -186,18 +186,23 @@
         <div class="form-section">
             <h2>Adicionar Sobremesa Dinâmica</h2>
             <form method="POST" action="{{ url_for('adicionar_itens_web', pedido_id=pedido_id) }}">
-                <input type="hidden" name="tipo_adicao" value="sobremesa_dinamica">
+                <input type="hidden" name="tipo_adicao" value="produto_selecionado">
                 <div class="form-group">
-                    <label for="sobremesa_nome">Nome da Sobremesa:</label>
-                    <input type="text" id="sobremesa_nome" name="sobremesa_nome" placeholder="Ex: Pudim de Leite" required>
+                    <label for="sobremesa_id">Selecione a Sobremesa:</label>
+                    <select name="produto_id" id="sobremesa_id" required>
+                        <option value="" disabled selected>-- Selecione -- </option>
+                        {% for sobremesa in sobremesas %}
+                            <option value="{{ sobremesa.id }}">{{ sobremesa.nome }} (R${{ "%.2f"|format(sobremesa.preco) }})</option>
+                        {% endfor %}
+                    </select>    
                 </div>
                 <div class="form-group">
-                    <label for="sobremesa_preco">Valor da Sobremesa: R$</label>
-                    <input type="text" id="sobremesa_preco" name="sobremesa_preco" placeholder="Ex: 12,00" pattern="[0-9]+([,\\.][0-9]{1,2})?" required>
+                    <label for="qtd_sobremesa">Quantidade:</label>
+                    <input type="number" id="qtd_sobremesa" name="quantidade" min="1" value="1" required>
                 </div>
                 <div class="form-group">
-                    <label for="sobremesa_observacao">Observação (Opcional):</label>
-                    <textarea id="sobremesa_observacao" name="sobremesa_observacao" rows="2"></textarea>
+                    <label for="observacao_bebida">Observação (Opcional):</label>
+                    <textarea id="observacao_sobremesa" name="observacao_produto_selecionado" rows="2"></textarea>
                 </div>
                 <button type="submit" class="button primary">Adicionar Sobremesa</button>
             </form>

@@ -132,26 +132,32 @@
             </form>
         </div>
 
+        <!-- 5️⃣ Sobremesa -->
         <div class="form-section">
             <h2>Adicionar Sobremesa Dinâmica</h2>
-            <form method="POST" action="{{ url_for('detalhes_edicao_pedido', pedido_id=pedido.id) }}">
-                <input type="hidden" name="action_type" value="adicionar_sobremesa_dinamica">
+            <form method="POST" action="{{ url_for('detalhes_edicao_pedido', pedido_id=pedido_id) }}">
+                <input type="hidden" name="action_type" value="adicionar_produto_selecionado">
                 <div class="form-group">
-                    <label for="sobremesa_nome">Nome da Sobremesa:</label>
-                    <input type="text" id="sobremesa_nome" name="sobremesa_nome" placeholder="Ex: Pudim de Leite" required>
+                    <label for="sobremesa_id">Selecione a Sobremesa:</label>
+                    <select name="produto_id" id="sobremesa_id" required>
+                        <option value="" disabled selected>-- Selecione -- </option>
+                        {% for sobremesa in sobremesas %}
+                            <option value="{{ sobremesa.id }}">{{ sobremesa.nome }} (R${{ "%.2f"|format(sobremesa.preco) }})</option>
+                        {% endfor %}
+                    </select>    
                 </div>
                 <div class="form-group">
-                    <label for="sobremesa_preco_dinamica">Valor da Sobremesa: R$</label>
-                    <input type="text" id="sobremesa_preco_dinamica" name="sobremesa_preco" placeholder="Ex: 12.00" pattern="[0-9]+([,\\.][0-9]{1,2})?" title="Use números e, opcionalmente, ponto ou vírgula para centavos. Ex: 12.00" required>
+                    <label for="qtd_sobremesa">Quantidade:</label>
+                    <input type="number" id="qtd_sobremesa" name="quantidade" min="1" value="1" required>
                 </div>
                 <div class="form-group">
-                    <label for="sobremesa_observacao_dinamica">Observação (Opcional):</label>
-                    <input type="text" id="sobremesa_observacao_dinamica" name="observacao_item" placeholder="Ex: Com calda extra">
+                    <label for="observacao_sobremesa">Observação (Opcional):</label>
+                    <textarea id="observacao_sobremesa" name="observacao_produto_selecionado" rows="2"></textarea>
                 </div>
                 <button type="submit" class="button primary">Adicionar Sobremesa</button>
             </form>
         </div>
-
+        <hr> {# Linha divisória opcional #}
         <div class="form-section">
             <h2>Adicionar Item Variado Dinâmico</h2>
             <form method="POST" action="{{ url_for('detalhes_edicao_pedido', pedido_id=pedido.id) }}">
