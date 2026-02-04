@@ -819,11 +819,19 @@ def detalhes_edicao_pedido(pedido_id):
         cursor.execute("SELECT id, nome, preco FROM produtos WHERE tipo = 'Bebida' ORDER BY nome ASC")
         bebidas = cursor.fetchall()
 
+        cursor.execute("SELECT id, nome, preco FROM produtos WHERE tipo = 'Refrigerante' ORDER BY nome ASC")
+        refrigerantes = cursor.fetchall()
+
+        cursor.execute("SELECT id, nome, preco FROM produtos WHERE tipo = 'Suco' ORDER BY nome ASC")
+        sucos = cursor.fetchall()
+
         cursor.execute("SELECT id, nome, preco FROM produtos WHERE tipo = 'Sobremesa' ORDER BY nome")
         sobremesas = cursor.fetchall()
 
         return render_template('detalhes_edicao_pedido.html',
                                pedido_id=pedido_id,
+                               sucos = sucos,
+                               refrigerantes = refrigerantes,
                                pedido=pedido,
                                itens=itens,
                                marmitas=marmitas, 

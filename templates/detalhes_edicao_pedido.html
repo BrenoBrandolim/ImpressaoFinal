@@ -107,26 +107,53 @@
 
         <hr> {# Linha divisória opcional #}
 
+        <!-- Refrigerantes -->
         <div class="form-section">
-            <h2>Adicionar Bebidas</h2>
+            <h2>Adicionar Refrigerante</h2>
             <form method="POST" action="{{ url_for('detalhes_edicao_pedido', pedido_id=pedido.id) }}">
                 <input type="hidden" name="action_type" value="adicionar_produto_selecionado">
                 <div class="form-group">
                     <label for="bebida_id">Selecione a Bebida:</label>
                     <select id="bebida_id" name="produto_id" required>
                         <option value="">-- Selecione --</option>
-                        {% for bebida in bebidas %}
-                            <option value="{{ bebida.id }}">{{ bebida.nome }} (R${{ "%.2f"|format(bebida.preco) }})</option>
+                        {% for refrigerante in refrigerantes %}
+                            <option value="{{ refrigerante.id }}">{{ refrigerante.nome }} (R${{ "%.2f"|format(refrigerante.preco) }})</option>
                         {% endfor %}
                     </select>
                 </div>
                 <div class="form-group">
                     <label for="qtd_bebida">Quantidade:</label>
-                    <input type="number" id="qtd_bebida" name="quantidade" min="1" value="1" required>
+                    <input type="number" id="qtd_refrigerante" name="quantidade" min="1" value="1" required>
                 </div>
                 <div class="form-group">
                     <label for="observacao_bebida">Observação (Opcional):</label>
-                    <textarea id="observacao_bebida" name="observacao_produto_selecionado" rows="2"></textarea>
+                    <textarea id="observacao_refrigerante" name="observacao_produto_selecionado" rows="2"></textarea>
+                </div>
+                <button type="submit" class="button primary">Adicionar Bebida</button>
+            </form>
+        </div>
+
+        <!-- Sucos -->
+        <div class="form-section">
+            <h2>Adicionar Suco</h2>
+            <form method="POST" action="{{ url_for('detalhes_edicao_pedido', pedido_id=pedido.id) }}">
+                <input type="hidden" name="action_type" value="adicionar_produto_selecionado">
+                <div class="form-group">
+                    <label for="bebida_id">Selecione a Bebida:</label>
+                    <select id="bebida_id" name="produto_id" required>
+                        <option value="">-- Selecione --</option>
+                        {% for sucos in sucos %}
+                            <option value="{{ sucos.id }}">{{ sucos.nome }} (R${{ "%.2f"|format(sucos.preco) }})</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="qtd_bebida">Quantidade:</label>
+                    <input type="number" id="qtd_sucos" name="quantidade" min="1" value="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="observacao_bebida">Observação (Opcional):</label>
+                    <textarea id="observacao_sucos" name="observacao_produto_selecionado" rows="2"></textarea>
                 </div>
                 <button type="submit" class="button primary">Adicionar Bebida</button>
             </form>
