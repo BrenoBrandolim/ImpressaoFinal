@@ -741,11 +741,6 @@ body.dark-mode label {
     color: #ffffff !important;
 }
 
-body.dark-mode button,
-body.dark-mode .button {
-    background-color: #c93227 !important;
-    color: #fff !important;
-}
 
 /* Corrigir títulos e textos do ADMIN/Login */
 
