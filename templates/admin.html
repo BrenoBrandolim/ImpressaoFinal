@@ -10,13 +10,18 @@
 <body>
     <header>
         <div class="logo">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Foto">
             <h1>COMENZA</h1>
+            <button id="darkModeToggle" class="dark-btn">
+                 🌙
+            </button>
+
         </div>
         <nav>
             <ul>
                 <li><a href="{{ url_for('index') }}">Menu</a></li>
                 
-                <li><a href="{{ url_for('listar_produto_web') }}">Listar Produtos</a></li>
+            
                 <li><a href="{{ url_for('relatorios_web') }}">Relatórios Mensais</a></li>
                 <li><a href="{{ url_for('relatorio_diario_webadm') }}">Relatório Diário</a></li>
                 <li><a href="{{ url_for('relatorio_periodo_web') }}">Relatório Periodo</a></li>  

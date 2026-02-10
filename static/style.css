@@ -6,60 +6,62 @@ body {
     margin: 0;
     padding: 0;
     background-color: #f8f8f8; /* Fundo cinza bem claro para suavizar */
-    color: #333333; /* Texto principal em cinza escuro para boa legibilidade */
+    color: #1c1b1b; /* Texto principal em cinza escuro para boa legibilidade */
     line-height: 1.6;
     /* Adicionado: Um padding horizontal básico para o body em telas muito pequenas */
     padding-left: 10px;
     padding-right: 10px;
 }
 
-/* Contêiner principal para centralizar e dar um "cartão" ao conteúdo */
-.container {
-    max-width: 960px; /* Largura máxima para o conteúdo principal */
-    margin: 30px auto; /* Centraliza o container na página com mais margem superior/inferior */
-    background-color: #fff; /* Fundo branco para o conteúdo */
-    padding: 35px; /* Mais preenchimento interno, para afastar o conteúdo das bordas do container */
-    border-radius: 10px; /* Cantos um pouco mais arredondados */
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra mais visível */
-}
 
-/* Cabeçalho */
-header {
-    background-color: #C93227; /* Vermelho escuro para o cabeçalho */
-    color: #fff;
-    padding: 15px 0;
-    text-align: center;
-    border-radius: 8px 8px 0 0; /* Cantos arredondados apenas no topo */
-}
 
-header h1 {
-    margin: 0;
-    font-size: 2.2em;
-    font-weight: 600;
-}
+/* ============================
+   MENU NAV
+   ============================ */
 
 header nav ul {
     list-style: none;
     padding: 0;
-    margin: 15px 0 0 0;
+    margin: 20px 0 0 0;
+
     display: flex;
     justify-content: center;
-    flex-wrap: wrap; /* Permite quebrar linha em telas menores */
-    gap: 15px; /* Espaçamento entre os itens da navegação */
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
 header nav ul li a {
     color: #fff;
     text-decoration: none;
-    font-weight: 500;
-    padding: 8px 12px;
-    border-radius: 5px;
-    transition: background-color 0.3s ease;
+
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.12);
+    transition: 0.2s ease;
 }
 
 header nav ul li a:hover {
-    background-color: #a02820; /* Tom mais escuro no hover */
+    background: rgba(255, 255, 255, 0.25);
 }
+
+
+/* ============================
+   CONTAINER PRINCIPAL
+   ============================ */
+
+.container {
+    max-width: 960px;
+    margin: 30px auto;
+    background-color: #fff;
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+
+/* ====
 
 /* Main content */
 main {
@@ -571,3 +573,191 @@ footer {
     font-style: italic;
     padding: 24px 0;
 }
+
+/* ============================
+   HEADER + LOGO + DARK MODE
+   ============================ */
+
+header {
+    background-color: #581b17;
+    color: #fff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 8px 8px 0 0;
+
+    /* obrigatório */
+    position: relative;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo img {
+    width: 180px;
+}
+
+.logo h1 {
+    font-size: 44px;
+    font-weight: 1000;
+    color: #d4e2d7;
+    margin: 0;
+}
+
+/* Botão Dark Mode */
+.dark-btn {
+    background: #fff;
+    color: #000;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* ============================
+   DARK MODE
+   ============================ */
+
+body.dark-mode {
+    background-color: #1e1e1e;
+    color: #f1f1f1;
+}
+
+body.dark-mode .container {
+    background-color: #2a2a2a;
+}
+
+body.dark-mode header {
+    background-color: #111;
+}
+
+body.dark-mode footer {
+    background-color: #111;
+    color: #ccc;
+}
+
+body.dark-mode a {
+    color: #fff;
+}
+
+body.dark-mode .dark-btn {
+    background: #333;
+    color: #fff;
+}
+
+/* ============================
+   CORRIGIR PARTES BRANCAS NO DARK MODE
+   ============================ */
+
+body.dark-mode .order-item,
+body.dark-mode .form-container,
+body.dark-mode .form-section,
+body.dark-mode .bebidas-container,
+body.dark-mode .new-item-line,
+body.dark-mode .data-table,
+body.dark-mode table,
+body.dark-mode th,
+body.dark-mode td {
+    background-color: #2b2b2b !important;
+    color: #f1f1f1 !important;
+    border-color: #444 !important;
+}
+
+/* Linhas alternadas da tabela */
+body.dark-mode .data-table tbody tr:nth-child(even) {
+    background-color: #242424 !important;
+}
+
+/* Hover tabela */
+body.dark-mode .data-table tbody tr:hover {
+    background-color: #333 !important;
+}
+
+/* Inputs e selects */
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+    background-color: #1f1f1f !important;
+    color: #fff !important;
+    border: 1px solid #555 !important;
+}
+
+/* Labels */
+body.dark-mode label {
+    color: #ddd !important;
+}
+
+/* Flash messages não ficarem estouradas */
+body.dark-mode .alert-success,
+body.dark-mode .alert-error,
+body.dark-mode .alert-warning {
+    color: #fff !important;
+}
+
+/* ============================
+   TÍTULOS NO DARK MODE
+   ============================ */
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5 {
+    color: #ffffff !important;
+}
+
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode li {
+    color: #e0e0e0 !important;
+}
+
+/* ============================
+   LOGIN / ADMIN NO DARK MODE
+   ============================ */
+
+body.dark-mode .form-container,
+body.dark-mode .login-container,
+body.dark-mode .login-box,
+body.dark-mode form {
+    background-color: #2a2a2a !important;
+    color: #f1f1f1 !important;
+    border: 1px solid #444;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+    border: 1px solid #555 !important;
+}
+
+body.dark-mode label {
+    color: #ffffff !important;
+}
+
+body.dark-mode button,
+body.dark-mode .button {
+    background-color: #c93227 !important;
+    color: #fff !important;
+}
+
+/* Corrigir títulos e textos do ADMIN/Login */
+
+/* Corrigir texto "Usuário" e "Senha" (às vezes é <p> ou <span>) */
+body.dark-mode .login-box p,
+body.dark-mode .login-box span {
+    color: #ffffff !important;
+}
+
+/* Placeholder dentro dos inputs (fica cinza invisível) */
+body.dark-mode input::placeholder {
+    color: #cccccc !important;
+}
+
+
